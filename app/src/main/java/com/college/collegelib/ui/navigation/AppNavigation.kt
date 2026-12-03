@@ -12,6 +12,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import com.college.collegelib.ui.search.SearchScreen
 import kotlinx.serialization.Serializable
+import com.college.collegelib.ui.details.DetailsScreen
 
 @Serializable
 object SearchRoute
@@ -36,9 +37,8 @@ fun AppNavHost(modifier: Modifier = Modifier) {
                 onOpenSaved = { navController.navigate(SavedRoute) }
             )
         }
-        composable<DetailsRoute> { entry ->
-            val route = entry.toRoute<DetailsRoute>()
-            Placeholder("Карточка книги: ${route.bookId}")
+        composable<DetailsRoute> {
+            DetailsScreen(onBack = { navController.popBackStack() })
         }
         composable<SavedRoute> {
             Placeholder("Сохранённые книги")
