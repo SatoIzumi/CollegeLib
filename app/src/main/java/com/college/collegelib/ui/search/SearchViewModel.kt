@@ -44,8 +44,7 @@ class SearchViewModel(
         }
     }
 }
-
-private fun Throwable.toUserMessage(): String = when (this) {
+fun Throwable.toUserMessage(): String = when (this) {
     is IOException -> "Нет сети или сервер недоступен. Проверьте подключение."
     is HttpException -> "Ошибка сервера (${code()}). Попробуйте позже."
     else -> "Не удалось загрузить данные."
