@@ -1,7 +1,6 @@
 package com.college.collegelib.di
 
 import android.content.Context
-import com.college.collegelib.data.BookRepository
 import com.college.collegelib.data.local.AppDatabase
 import com.college.collegelib.data.remote.ApiProvider
 

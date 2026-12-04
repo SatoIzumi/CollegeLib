@@ -2,8 +2,6 @@ package com.college.collegelib.ui.search
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.college.collegelib.data.BookRepository
-import com.college.collegelib.data.remote.ApiProvider
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -11,7 +9,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import retrofit2.HttpException
 import java.io.IOException
-import com.college.collegelib.ui.common.StaleBanner
 
 class SearchViewModel(
     private val repository: BookRepository = ServiceLocator.repository
