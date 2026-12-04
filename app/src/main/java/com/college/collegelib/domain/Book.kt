@@ -1,5 +1,8 @@
 package com.college.collegelib.domain
 
+import kotlinx.serialization.Serializable
+
+@Serializable
 data class Book(
     val id: String,
     val title: String,
