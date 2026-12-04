@@ -6,6 +6,10 @@ sealed interface SearchUiState {
     data object Idle : SearchUiState
     data object Loading : SearchUiState
     data object Empty : SearchUiState
-    data class Success(val books: List<Book>) : SearchUiState
+    data class Success(
+        val books: List<Book>,
+        val fetchedAt: Long,
+        val isStale: Boolean
+    ) : SearchUiState
     data class Error(val message: String) : SearchUiState
 }

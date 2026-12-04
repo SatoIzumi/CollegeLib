@@ -11,9 +11,10 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import retrofit2.HttpException
 import java.io.IOException
+import com.college.collegelib.ui.common.StaleBanner
 
 class SearchViewModel(
-    private val repository: BookRepository = BookRepository(ApiProvider.openLibraryApi)
+    private val repository: BookRepository = ServiceLocator.repository
 ) : ViewModel() {
 
     private val _query = MutableStateFlow("")
@@ -35,9 +36,10 @@ class SearchViewModel(
         _state.value = SearchUiState.Loading
         searchJob = viewModelScope.launch {
             repository.search(text).fold(
-                onSuccess = { books ->
+                onSuccess = { loaded ->
                     _state.value =
-                        if (books.isEmpty()) SearchUiState.Empty else SearchUiState.Success(books)
+                        if (loaded.data.isEmpty()) SearchUiState.Empty
+                        else SearchUiState.Success(loaded.data, loaded.fetchedAt, loaded.isStale)
                 },
                 onFailure = { e -> _state.value = SearchUiState.Error(e.toUserMessage()) }
             )

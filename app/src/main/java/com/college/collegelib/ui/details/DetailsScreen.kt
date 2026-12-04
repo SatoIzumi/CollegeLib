@@ -19,7 +19,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-
+import com.college.collegelib.ui.common.StaleBanner
 @Composable
 fun DetailsScreen(
     onBack: () -> Unit,
@@ -48,6 +48,7 @@ fun DetailsScreen(
                     modifier = Modifier.verticalScroll(rememberScrollState()),
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
+                    StaleBanner(s.fetchedAt, s.isStale)
                     Text(d.title, style = MaterialTheme.typography.headlineSmall)
                     d.firstPublishDate?.let {
                         Text("Первая публикация: $it", style = MaterialTheme.typography.bodyMedium)
@@ -57,8 +58,10 @@ fun DetailsScreen(
                         style = MaterialTheme.typography.bodyMedium
                     )
                     if (d.subjects.isNotEmpty()) {
-                        Text("Темы: " + d.subjects.joinToString(", "),
-                            style = MaterialTheme.typography.bodySmall)
+                        Text(
+                            "Темы: " + d.subjects.joinToString(", "),
+                            style = MaterialTheme.typography.bodySmall
+                        )
                     }
                 }
             }
