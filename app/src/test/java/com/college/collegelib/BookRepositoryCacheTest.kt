@@ -13,6 +13,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.IOException
+import com.college.collegelib.data.BookRepository
 
 private class FakeDao : CacheDao {
     val search = mutableMapOf<String, CachedSearchEntity>()

@@ -9,6 +9,8 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import retrofit2.HttpException
 import java.io.IOException
+import com.college.collegelib.data.BookRepository
+import com.college.collegelib.di.ServiceLocator
 
 class SearchViewModel(
     private val repository: BookRepository = ServiceLocator.repository
