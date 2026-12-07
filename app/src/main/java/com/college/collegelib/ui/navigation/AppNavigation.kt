@@ -1,18 +1,14 @@
 package com.college.collegelib.ui.navigation
 
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import androidx.navigation.toRoute
 import com.college.collegelib.ui.search.SearchScreen
 import kotlinx.serialization.Serializable
 import com.college.collegelib.ui.details.DetailsScreen
+import com.college.collegelib.ui.saved.SavedScreen
 
 @Serializable
 object SearchRoute
@@ -41,14 +37,10 @@ fun AppNavHost(modifier: Modifier = Modifier) {
             DetailsScreen(onBack = { navController.popBackStack() })
         }
         composable<SavedRoute> {
-            Placeholder("Сохранённые книги")
+            SavedScreen(
+                onBack = { navController.popBackStack() },
+                onBookClick = { id -> navController.navigate(DetailsRoute(id)) }
+            )
         }
-    }
-}
-
-@Composable
-private fun Placeholder(text: String) {
-    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-        Text(text)
     }
 }
