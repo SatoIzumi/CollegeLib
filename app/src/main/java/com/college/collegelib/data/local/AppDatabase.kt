@@ -6,12 +6,13 @@ import androidx.room.Room
 import androidx.room.RoomDatabase
 
 @Database(
-    entities = [CachedSearchEntity::class, CachedDetailsEntity::class],
-    version = 1,
+    entities = [CachedSearchEntity::class, CachedDetailsEntity::class, SavedBookEntity::class],
+    version = 2,
     exportSchema = true
 )
 abstract class AppDatabase : RoomDatabase() {
     abstract fun cacheDao(): CacheDao
+    abstract fun savedBookDao(): SavedBookDao
 
     companion object {
         @Volatile
@@ -22,7 +23,10 @@ abstract class AppDatabase : RoomDatabase() {
                 context.applicationContext,
                 AppDatabase::class.java,
                 "collegelib.db"
-            ).build().also { instance = it }
+            )
+                .addMigrations(MIGRATION_1_2)
+                .build()
+                .also { instance = it }
         }
     }
 }
