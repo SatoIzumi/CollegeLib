@@ -22,11 +22,12 @@ class BookRepository(
 
     private fun isFresh(fetchedAt: Long) = now() - fetchedAt < TTL_MS
 
-    suspend fun search(query: String): Result<Loaded<List<Book>>> {
+    suspend fun search(query: String, forceRefresh: Boolean = false): Result<Loaded<List<Book>>> {
         val key = query.trim().lowercase()
         val cached = dao.getSearch(key)?.let {
             Loaded(Json.decodeFromString(booksSerializer, it.booksJson), it.fetchedAt, false)
         }
+        if (!forceRefresh && cached != null && isFresh(cached.fetchedAt)) return Result.success(cached)
         if (cached != null && isFresh(cached.fetchedAt)) return Result.success(cached)
         return try {
             val books = api.searchBooks(key).docs.mapNotNull { it.toBook() }
@@ -43,10 +44,11 @@ class BookRepository(
         }
     }
 
-    suspend fun getDetails(id: String): Result<Loaded<BookDetails>> {
+    suspend fun getDetails(id: String, forceRefresh: Boolean = false): Result<Loaded<BookDetails>> {
         val cached = dao.getDetails(id)?.let {
             Loaded(it.toDomain(), it.fetchedAt, false)
         }
+        if (!forceRefresh && cached != null && isFresh(cached.fetchedAt)) return Result.success(cached)
         if (cached != null && isFresh(cached.fetchedAt)) return Result.success(cached)
         return try {
             val details = api.getWork(id).toDetails(id)
