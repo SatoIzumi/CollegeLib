@@ -45,6 +45,21 @@ class BookRepositoryCacheTest {
     private val repo = BookRepository(api, FakeDao()) { time }
 
     @Test
+    fun forceRefreshIgnoresFreshCache() = runBlocking<Unit> {
+        repo.search("hobbit")
+        repo.search("hobbit", forceRefresh = true)
+        assertEquals(2, api.calls)
+    }
+
+    @Test
+    fun forceRefreshOfflineReturnsStale() = runBlocking<Unit> {
+        repo.search("hobbit")
+        api.offline = true
+        val result = repo.search("hobbit", forceRefresh = true).getOrThrow()
+        assertTrue(result.isStale)
+    }
+
+    @Test
     fun freshCacheSkipsNetwork() = runBlocking<Unit> {
         repo.search("hobbit")
         repo.search("hobbit")
