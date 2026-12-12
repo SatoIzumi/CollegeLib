@@ -32,10 +32,14 @@ class DetailsViewModel(savedStateHandle: SavedStateHandle) : ViewModel() {
         load()
     }
 
-    fun load() {
+    fun load() = fetch(force = false)
+
+    fun refresh() = fetch(force = true)
+
+    private fun fetch(force: Boolean) {
         _state.value = DetailsUiState.Loading
         viewModelScope.launch {
-            repository.getDetails(bookId).fold(
+            repository.getDetails(bookId, force).fold(
                 onSuccess = {
                     _state.value = DetailsUiState.Success(it.data, it.fetchedAt, it.isStale)
                 },
