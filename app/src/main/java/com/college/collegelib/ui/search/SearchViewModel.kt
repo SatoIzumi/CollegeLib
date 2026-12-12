@@ -28,13 +28,17 @@ class SearchViewModel(
         _query.value = value
     }
 
-    fun search() {
+    fun search() = runSearch(force = false)
+
+    fun refresh() = runSearch(force = true)
+
+    private fun runSearch(force: Boolean) {
         val text = _query.value.trim()
         if (text.isEmpty()) return
         searchJob?.cancel()
         _state.value = SearchUiState.Loading
         searchJob = viewModelScope.launch {
-            repository.search(text).fold(
+            repository.search(text, force).fold(
                 onSuccess = { loaded ->
                     _state.value =
                         if (loaded.data.isEmpty()) SearchUiState.Empty

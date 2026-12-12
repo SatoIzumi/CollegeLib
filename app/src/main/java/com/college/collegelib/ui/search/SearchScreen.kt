@@ -28,6 +28,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.college.collegelib.domain.Book
+import com.college.collegelib.ui.common.StaleBanner
 
 @Composable
 fun SearchScreen(
@@ -68,8 +69,12 @@ fun SearchScreen(
                     }
                 }
             }
-            is SearchUiState.Success -> LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                items(s.books) { book -> BookItem(book) { onBookClick(book.id) } }
+            is SearchUiState.Success -> Column {
+                StaleBanner(s.fetchedAt, s.isStale)
+                TextButton(onClick = viewModel::refresh) { Text("Обновить") }
+                LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    items(s.books) { book -> BookItem(book) { onBookClick(book.id) } }
+                }
             }
         }
     }
