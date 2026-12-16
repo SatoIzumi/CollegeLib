@@ -14,6 +14,8 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.IOException
 import com.college.collegelib.data.BookRepository
+import com.college.collegelib.domain.BlockEntry
+import com.college.collegelib.domain.BlockList
 
 private class FakeDao : CacheDao {
     val search = mutableMapOf<String, CachedSearchEntity>()
@@ -27,7 +29,7 @@ private class FakeDao : CacheDao {
 private class FakeApi : OpenLibraryApi {
     var calls = 0
     var offline = false
-    override suspend fun searchBooks(query: String, limit: Int, fields: String): SearchResponseDto {
+    override suspend fun searchBooks(query: String, limit: Int, fields: String, lang: String?): SearchResponseDto {
         calls++
         if (offline) throw IOException("offline")
         return SearchResponseDto(1, listOf(BookDocDto(key = "/works/OL1W", title = "Test")))
@@ -43,6 +45,19 @@ class BookRepositoryCacheTest {
     private val api = FakeApi()
     private var time = 1_000_000L
     private val repo = BookRepository(api, FakeDao()) { time }
+
+    @Test
+    fun russianOnlyUsesSeparateCacheKey() = runBlocking<Unit> {
+        repo.search("hobbit")
+        repo.search("hobbit", russianOnly = true)
+        assertEquals(2, api.calls)
+    }
+
+    @Test
+    fun blockedBooksAreHidden() = runBlocking<Unit> {
+        val blocked = BookRepository(api, FakeDao(), BlockList(listOf(BlockEntry(workId = "OL1W")))) { time }
+        assertEquals(0, blocked.search("hobbit").getOrThrow().data.size)
+    }
 
     @Test
     fun forceRefreshIgnoresFreshCache() = runBlocking<Unit> {
