@@ -2,15 +2,15 @@ package com.college.collegelib.ui.search
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.college.collegelib.data.BookRepository
+import com.college.collegelib.di.ServiceLocator
+import com.college.collegelib.ui.common.toUiError
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import retrofit2.HttpException
-import java.io.IOException
-import com.college.collegelib.data.BookRepository
-import com.college.collegelib.di.ServiceLocator
+import java.util.Locale
 
 class SearchViewModel(
     private val repository: BookRepository = ServiceLocator.repository
@@ -19,6 +19,9 @@ class SearchViewModel(
     private val _query = MutableStateFlow("")
     val query: StateFlow<String> = _query.asStateFlow()
 
+    private val _russianOnly = MutableStateFlow(Locale.getDefault().language == "ru")
+    val russianOnly: StateFlow<Boolean> = _russianOnly.asStateFlow()
+
     private val _state = MutableStateFlow<SearchUiState>(SearchUiState.Idle)
     val state: StateFlow<SearchUiState> = _state.asStateFlow()
 
@@ -26,6 +29,10 @@ class SearchViewModel(
 
     fun onQueryChange(value: String) {
         _query.value = value
+    }
+
+    fun onRussianOnlyChange(value: Boolean) {
+        _russianOnly.value = value
     }
 
     fun search() = runSearch(force = false)
@@ -38,19 +45,19 @@ class SearchViewModel(
         searchJob?.cancel()
         _state.value = SearchUiState.Loading
         searchJob = viewModelScope.launch {
-            repository.search(text, force).fold(
+            repository.search(
+                query = text,
+                russianOnly = _russianOnly.value,
+                lang = Locale.getDefault().language,
+                forceRefresh = force
+            ).fold(
                 onSuccess = { loaded ->
                     _state.value =
                         if (loaded.data.isEmpty()) SearchUiState.Empty
                         else SearchUiState.Success(loaded.data, loaded.fetchedAt, loaded.isStale)
                 },
-                onFailure = { e -> _state.value = SearchUiState.Error(e.toUserMessage()) }
+                onFailure = { e -> _state.value = SearchUiState.Error(e.toUiError()) }
             )
         }
     }
-}
-fun Throwable.toUserMessage(): String = when (this) {
-    is IOException -> "Нет сети или сервер недоступен. Проверьте подключение."
-    is HttpException -> "Ошибка сервера (${code()}). Попробуйте позже."
-    else -> "Не удалось загрузить данные."
 }

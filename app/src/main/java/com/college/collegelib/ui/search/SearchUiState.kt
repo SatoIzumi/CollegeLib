@@ -11,5 +11,5 @@ sealed interface SearchUiState {
         val fetchedAt: Long,
         val isStale: Boolean
     ) : SearchUiState
-    data class Error(val message: String) : SearchUiState
+    data class Error(val error: com.college.collegelib.ui.common.UiError) : SearchUiState
 }

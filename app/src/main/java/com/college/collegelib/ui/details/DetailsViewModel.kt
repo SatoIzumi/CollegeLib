@@ -7,8 +7,8 @@ import androidx.navigation.toRoute
 import com.college.collegelib.di.ServiceLocator
 import com.college.collegelib.domain.BookDetails
 import com.college.collegelib.domain.SavedBook
+import com.college.collegelib.ui.common.toUiError
 import com.college.collegelib.ui.navigation.DetailsRoute
-import com.college.collegelib.ui.search.toUserMessage
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -43,7 +43,7 @@ class DetailsViewModel(savedStateHandle: SavedStateHandle) : ViewModel() {
                 onSuccess = {
                     _state.value = DetailsUiState.Success(it.data, it.fetchedAt, it.isStale)
                 },
-                onFailure = { _state.value = DetailsUiState.Error(it.toUserMessage()) }
+                onFailure = { _state.value = DetailsUiState.Error(it.toUiError()) }
             )
         }
     }

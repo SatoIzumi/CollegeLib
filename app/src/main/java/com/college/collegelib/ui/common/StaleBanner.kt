@@ -6,19 +6,18 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import java.text.SimpleDateFormat
+import com.college.collegelib.R
+import java.text.DateFormat
 import java.util.Date
-import java.util.Locale
 
 @Composable
 fun StaleBanner(fetchedAt: Long, isStale: Boolean) {
-    val time = SimpleDateFormat("dd.MM.yyyy HH:mm", Locale.getDefault()).format(Date(fetchedAt))
-    val text = if (isStale) {
-        "Нет связи с сервером, показаны сохранённые данные от $time"
-    } else {
-        "Обновлено: $time"
-    }
+    val time = DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT)
+        .format(Date(fetchedAt))
+    val text = if (isStale) stringResource(R.string.stale_fmt, time)
+    else stringResource(R.string.updated_fmt, time)
     Text(
         text = text,
         style = MaterialTheme.typography.labelMedium,

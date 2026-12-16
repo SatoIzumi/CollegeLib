@@ -21,6 +21,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.compose.ui.res.stringResource
+import com.college.collegelib.R
 
 @Composable
 fun SavedScreen(
@@ -32,11 +34,11 @@ fun SavedScreen(
     val books by viewModel.books.collectAsStateWithLifecycle()
 
     Column(modifier = Modifier.fillMaxSize().padding(16.dp)) {
-        TextButton(onClick = onBack) { Text("← Назад") }
+        TextButton(onClick = onBack) { Text(stringResource(R.string.back)) }
         OutlinedTextField(
             value = query,
             onValueChange = viewModel::onQueryChange,
-            label = { Text("Поиск по сохранённым") },
+            label = { Text(stringResource(R.string.saved_search_label)) },
             singleLine = true,
             modifier = Modifier.fillMaxWidth()
         )
@@ -44,9 +46,8 @@ fun SavedScreen(
         if (books.isEmpty()) {
             Box(Modifier.fillMaxSize(), Alignment.Center) {
                 Text(
-                    if (query.isBlank()) "Пока ничего не сохранено"
-                    else "Ничего не найдено"
-                )
+                    if (query.isBlank()) stringResource(R.string.saved_empty)
+                    else stringResource(R.string.nothing_found))
             }
         } else {
             LazyColumn(
@@ -65,7 +66,7 @@ fun SavedScreen(
                                 Text(book.note, style = MaterialTheme.typography.bodyMedium)
                             }
                             TextButton(onClick = { viewModel.remove(book.id) }) {
-                                Text("Удалить")
+                                Text(stringResource(R.string.delete))
                             }
                         }
                     }
