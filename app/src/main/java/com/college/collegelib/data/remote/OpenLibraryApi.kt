@@ -11,7 +11,8 @@ interface OpenLibraryApi {
     suspend fun searchBooks(
         @Query("q") query: String,
         @Query("limit") limit: Int = 20,
-        @Query("fields") fields: String = "key,title,author_name,first_publish_year,cover_i"
+        @Query("fields") fields: String = "key,title,author_name,first_publish_year,cover_i",
+        @Query("lang") lang: String? = null
     ): SearchResponseDto
 
     @GET("works/{id}.json")

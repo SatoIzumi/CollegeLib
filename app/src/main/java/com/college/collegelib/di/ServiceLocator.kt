@@ -1,6 +1,7 @@
 package com.college.collegelib.di
 
 import android.content.Context
+import com.college.collegelib.data.BlockListLoader
 import com.college.collegelib.data.BookRepository
 import com.college.collegelib.data.SavedBooksRepository
 import com.college.collegelib.data.local.AppDatabase
@@ -14,7 +15,8 @@ object ServiceLocator {
 
     fun init(context: Context) {
         val db = AppDatabase.get(context)
-        repository = BookRepository(ApiProvider.openLibraryApi, db.cacheDao())
-        savedRepository = SavedBooksRepository(db.savedBookDao())
+        val blockList = BlockListLoader.load(context)
+        repository = BookRepository(ApiProvider.openLibraryApi, db.cacheDao(), blockList)
+        savedRepository = SavedBooksRepository(db.savedBookDao(), blockList)
     }
 }
