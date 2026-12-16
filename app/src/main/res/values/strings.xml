@@ -1,3 +1,29 @@
 <resources>
     <string name="app_name">CollegeLib</string>
+    <string name="back">← Back</string>
+    <string name="retry">Retry</string>
+    <string name="refresh">Refresh</string>
+    <string name="search_label">Title or author</string>
+    <string name="search_button">Search</string>
+    <string name="saved_button">Saved</string>
+    <string name="only_russian">Only books in Russian</string>
+    <string name="hint_idle">Enter a query and tap “Search”</string>
+    <string name="nothing_found">Nothing found</string>
+    <string name="year_fmt">Year: %1$s</string>
+    <string name="stale_fmt">No connection to the server, showing saved data from %1$s</string>
+    <string name="updated_fmt">Updated: %1$s</string>
+    <string name="error_network">No network or the server is unavailable. Check your connection.</string>
+    <string name="error_server_fmt">Server error (%1$d). Try again later.</string>
+    <string name="error_generic">Could not load data.</string>
+    <string name="error_empty_response">Empty response from the server</string>
+    <string name="first_published_fmt">First published: %1$s</string>
+    <string name="no_description">No description available</string>
+    <string name="subjects_fmt">Subjects: %1$s</string>
+    <string name="save_to_library">Save to library</string>
+    <string name="remove_from_library">Remove from library</string>
+    <string name="note_label">Note</string>
+    <string name="save_note">Save note</string>
+    <string name="saved_search_label">Search saved books</string>
+    <string name="saved_empty">Nothing saved yet</string>
+    <string name="delete">Delete</string>
 </resources>

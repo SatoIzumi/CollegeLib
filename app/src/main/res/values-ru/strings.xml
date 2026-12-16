@@ -1,0 +1,29 @@
+<resources>
+    <string name="app_name">CollegeLib</string>
+    <string name="back">← Назад</string>
+    <string name="retry">Повторить</string>
+    <string name="refresh">Обновить</string>
+    <string name="search_label">Название или автор</string>
+    <string name="search_button">Найти</string>
+    <string name="saved_button">Сохранённые</string>
+    <string name="only_russian">Только книги на русском</string>
+    <string name="hint_idle">Введите запрос и нажмите «Найти»</string>
+    <string name="nothing_found">Ничего не найдено</string>
+    <string name="year_fmt">Год: %1$s</string>
+    <string name="stale_fmt">Нет связи с сервером, показаны сохранённые данные от %1$s</string>
+    <string name="updated_fmt">Обновлено: %1$s</string>
+    <string name="error_network">Нет сети или сервер недоступен. Проверьте подключение.</string>
+    <string name="error_server_fmt">Ошибка сервера (%1$d). Попробуйте позже.</string>
+    <string name="error_generic">Не удалось загрузить данные.</string>
+    <string name="error_empty_response">Пустой ответ сервера</string>
+    <string name="first_published_fmt">Первая публикация: %1$s</string>
+    <string name="no_description">Описание отсутствует</string>
+    <string name="subjects_fmt">Темы: %1$s</string>
+    <string name="save_to_library">Сохранить в библиотеку</string>
+    <string name="remove_from_library">Убрать из библиотеки</string>
+    <string name="note_label">Заметка</string>
+    <string name="save_note">Сохранить заметку</string>
+    <string name="saved_search_label">Поиск по сохранённым</string>
+    <string name="saved_empty">Пока ничего не сохранено</string>
+    <string name="delete">Удалить</string>
+</resources>
