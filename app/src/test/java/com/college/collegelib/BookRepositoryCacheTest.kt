@@ -47,13 +47,6 @@ class BookRepositoryCacheTest {
     private val repo = BookRepository(api, FakeDao()) { time }
 
     @Test
-    fun russianOnlyUsesSeparateCacheKey() = runBlocking<Unit> {
-        repo.search("hobbit")
-        repo.search("hobbit", russianOnly = true)
-        assertEquals(2, api.calls)
-    }
-
-    @Test
     fun blockedBooksAreHidden() = runBlocking<Unit> {
         val blocked = BookRepository(api, FakeDao(), BlockList(listOf(BlockEntry(workId = "OL1W")))) { time }
         assertEquals(0, blocked.search("hobbit").getOrThrow().data.size)

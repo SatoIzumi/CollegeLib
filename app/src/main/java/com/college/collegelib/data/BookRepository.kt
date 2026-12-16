@@ -29,13 +29,11 @@ class BookRepository(
 
     suspend fun search(
         query: String,
-        russianOnly: Boolean = false,
         lang: String? = null,
         forceRefresh: Boolean = false
     ): Result<Loaded<List<Book>>> {
         val text = query.trim().lowercase()
-        val key = (if (russianOnly) "ru|" else "all|") + (lang ?: "") + "|" + text
-        val apiQuery = if (russianOnly) "$text language:rus" else text
+        val key = "ru|" + text
 
         val cached = dao.getSearch(key)?.let {
             Loaded(Json.decodeFromString(booksSerializer, it.booksJson), it.fetchedAt, false)
@@ -44,7 +42,7 @@ class BookRepository(
             return Result.success(cached.visible())
         }
         return try {
-            val books = api.searchBooks(apiQuery, lang = lang).docs.mapNotNull { it.toBook() }
+            val books = api.searchBooks(text, lang = lang).docs.mapNotNull { it.toBook() }
             val ts = now()
             dao.upsertSearch(
                 CachedSearchEntity(key, Json.encodeToString(booksSerializer, books), ts)

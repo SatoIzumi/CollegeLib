@@ -10,7 +10,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import java.util.Locale
 
 class SearchViewModel(
     private val repository: BookRepository = ServiceLocator.repository
@@ -19,9 +18,6 @@ class SearchViewModel(
     private val _query = MutableStateFlow("")
     val query: StateFlow<String> = _query.asStateFlow()
 
-    private val _russianOnly = MutableStateFlow(Locale.getDefault().language == "ru")
-    val russianOnly: StateFlow<Boolean> = _russianOnly.asStateFlow()
-
     private val _state = MutableStateFlow<SearchUiState>(SearchUiState.Idle)
     val state: StateFlow<SearchUiState> = _state.asStateFlow()
 
@@ -29,10 +25,6 @@ class SearchViewModel(
 
     fun onQueryChange(value: String) {
         _query.value = value
-    }
-
-    fun onRussianOnlyChange(value: Boolean) {
-        _russianOnly.value = value
     }
 
     fun search() = runSearch(force = false)
@@ -47,8 +39,7 @@ class SearchViewModel(
         searchJob = viewModelScope.launch {
             repository.search(
                 query = text,
-                russianOnly = _russianOnly.value,
-                lang = Locale.getDefault().language,
+                lang = "ru",
                 forceRefresh = force
             ).fold(
                 onSuccess = { loaded ->
