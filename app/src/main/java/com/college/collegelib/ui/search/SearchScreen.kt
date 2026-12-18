@@ -76,7 +76,10 @@ fun SearchScreen(
                 StaleBanner(s.fetchedAt, s.isStale)
                 TextButton(onClick = viewModel::refresh) { Text(stringResource(R.string.refresh)) }
                 LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    items(s.books) { book -> BookItem(book) { onBookClick(book.id) } }
+                    items(s.books) { book ->
+                        val displayTitle = s.translatedTitles[book.id] ?: book.title
+                        BookItem(book = book, displayTitle = displayTitle) { onBookClick(book.id) }
+                    }
                 }
             }
         }
@@ -89,10 +92,10 @@ private fun Centered(content: @Composable () -> Unit) {
 }
 
 @Composable
-private fun BookItem(book: Book, onClick: () -> Unit) {
+private fun BookItem(book: Book, displayTitle: String, onClick: () -> Unit) {
     Card(modifier = Modifier.fillMaxWidth().clickable(onClick = onClick)) {
         Column(modifier = Modifier.padding(12.dp)) {
-            Text(book.title, style = MaterialTheme.typography.titleMedium)
+            Text(displayTitle, style = MaterialTheme.typography.titleMedium)
             if (book.authors.isNotEmpty()) {
                 Text(book.authors.joinToString(", "), style = MaterialTheme.typography.bodyMedium)
             }
